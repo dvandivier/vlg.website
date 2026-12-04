@@ -1,3 +1,10 @@
 /services/health.html      /                            301
 /services/ibc.html         /                            301
 /services/retirement.html  /#network                    301
+/services/profitguard-plus.html  /services/employee-benefit-plan.html  301
+/services/profitguard-plus       /services/employee-benefit-plan.html  301
+/assets/downloads/VLG_ProfitGuard_Plus_FAQ_Flyer.pdf  /services/employee-benefit-plan.html  301
+/services/tax-strategy.html     /  302
+/services/tax-strategy          /  302
+/services/business-credit.html  /  302
+/services/business-credit       /  302
