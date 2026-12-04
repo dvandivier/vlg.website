@@ -586,3 +586,101 @@ img { max-width: 100%; height: auto; display: block; }
 .partner-placeholder { color: rgba(26, 36, 86, 0.35); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; border: 2px dashed rgba(26, 36, 86, 0.15); box-shadow: none; }
 @media (max-width: 768px) { .partner-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .who-list { grid-template-columns: repeat(5, 1fr); } }
+
+.feature-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .feature-grid:has(> :nth-child(3)) { grid-template-columns: 1fr; } }
+.partner-grid-2 { grid-template-columns: repeat(2, 1fr); max-width: 640px; }
+.partner-placeholder { text-align: center; }
+
+/* ===== Motion layer (added 03-12-2026) =====
+   Scroll reveals, hero entrance, hover lifts. Pure CSS + a few lines of
+   vanilla JS in main.js. Content stays visible if JS is off, and all motion
+   is switched off for visitors who set "reduce motion" on their device. */
+
+/* Hero entrance: stagger the eyebrow, headline, copy, and buttons */
+.hero .container > * {
+  animation: vlg-rise 900ms cubic-bezier(.2,.7,.2,1) both;
+}
+.hero .container > *:nth-child(1) { animation-delay: 80ms; }
+.hero .container > *:nth-child(2) { animation-delay: 200ms; }
+.hero .container > *:nth-child(3) { animation-delay: 340ms; }
+.hero .container > *:nth-child(4) { animation-delay: 480ms; }
+.hero .container > *:nth-child(5) { animation-delay: 600ms; }
+
+/* Gold accent text gets a slow shimmer */
+.hero .accent {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--light-gold) 45%, var(--gold) 60%, var(--gold) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: vlg-shimmer 6s ease-in-out 1.2s infinite;
+}
+
+@keyframes vlg-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes vlg-shimmer {
+  0%, 100% { background-position: 100% 0; }
+  50%      { background-position: 0 0; }
+}
+
+/* Scroll reveal (main.js tags elements with .reveal, then .is-visible) */
+.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms ease-out, transform 700ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js-motion .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Section headings: gold underline draws in when revealed */
+.js-motion .section-head.reveal h2::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  margin: 0.6rem auto 0;
+  background: var(--gold);
+  transition: width 900ms cubic-bezier(.2,.7,.2,1) 250ms;
+}
+.js-motion .section-head.reveal.is-visible h2::after { width: 64px; }
+
+/* Cards lift on hover */
+.feature-card, .strategy, .step, .prop, .partner-tile, .who-list > * {
+  transition: transform 250ms ease-out, box-shadow 250ms ease-out, opacity 700ms ease-out;
+}
+.feature-card:hover, .strategy:hover, .step:hover, .prop:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+.prop:hover .icon-wrap { transform: scale(1.12) rotate(-6deg); }
+.icon-wrap { transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
+
+/* Buttons: small lift + gold sheen sweep */
+.btn { position: relative; overflow: hidden; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary::after {
+  content: "";
+  position: absolute; top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform: skewX(-20deg);
+  transition: left 600ms ease-out;
+  pointer-events: none;
+}
+.btn-primary:hover::after { left: 130%; }
+
+/* Header gets a shadow once you scroll */
+.site-header { transition: box-shadow 300ms ease-out; }
+.site-header.is-scrolled { box-shadow: 0 6px 20px rgba(15, 24, 56, 0.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js-motion .reveal { opacity: 1; transform: none; }
+  .js-motion .section-head.reveal h2::after { width: 64px; }
+}
